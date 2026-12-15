@@ -566,7 +566,7 @@ class BoardTest {
             }
         }
         System.err.println(num2 / 100.0);
-        assert(0.85 < num2 / 100.0 && num2 / 100.0 < 0.95);
+        assertTrue(0.85 < num2 / 100.0 && num2 / 100.0 < 0.95);
     }
 
     @Test
@@ -711,5 +711,84 @@ class BoardTest {
         });
         assertTrue(board2.moveUp());
         assertEquals(board2.getCell(0, 0).getValue(), 4);
+    }
+
+    @Test
+    @DisplayName("Board after initialization is not null") 
+    void BoardIsNotNullAfterInitialization() {
+        Board board = new Board(4, new Random(1L));
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                assertNotNull(board.getCell(i, j));
+            }
+        }
+    }
+
+    @Test
+    @DisplayName("isLosingBoard returns false when the board has empty cells, also no cells can merge")
+    void isLosingBoardReturnsFalseWhenBoardHasEmptyCellsAlsoNoCellCanMerge() {
+        Board board = Board.of(new int[][]{
+                {2, 0, 0, 0},
+                {0, 0, 0, 0},
+                {0, 0, 0, 0},
+                {0, 0, 0, 0},
+        });
+        assertFalse(board.isLosingBoard());
+    }
+
+    @Test
+    @DisplayName("isLosingBoard returns false when the board can merge addtional")
+    void isLosingBoardTrue() {
+        Board board = Board.of(new int[][]{
+                {2, 4, 8, 16},
+                {4, 8, 16, 32},
+                {8, 16, 32, 64},
+                {16, 32, 64, 128},
+        });
+        assertTrue(board.isLosingBoard());
+    }
+
+    @Test
+    @DisplayName("add boards that cannot move additional")
+    void boardCannotMoveAddtional() {
+        Board board2 = Board.of(new int[][]{
+                {2, 16, 8, 16},
+                {4, 8, 16, 32},
+                {8, 16, 32, 64},
+                {16, 32, 64, 128},
+        });
+        assertFalse(board2.moveUp());
+        assertFalse(board2.moveLeft());
+        assertFalse(board2.moveRight());
+    }
+
+    @Test
+    @DisplayName("different boards have different have different hash codes")
+    void differentBoardsHaveDifferentHashCodes() {
+        Board board = Board.of(new int[][]{
+                {2, 16, 8, 16},
+                {4, 8, 16, 32},
+                {8, 16, 32, 64},
+                {16, 32, 64, 128},
+        });
+        Board board2 = Board.of(new int[][]{
+                {2, 16, 8, 16},
+                {4, 8, 16, 32},
+                {8, 16, 32, 64},
+                {16, 32, 64, 256},
+        });
+        assertNotEquals(board.hashCode(), board2.hashCode());
+    }
+
+    @Test
+    @DisplayName("boards are not equal to null")
+    void boardsDoesNotEqualToNull() {
+        Board board = Board.of(new int[][]{
+                {2, 16, 8, 16},
+                {4, 8, 16, 32},
+                {8, 16, 32, 64},
+                {16, 32, 64, 128},
+        });
+        assertNotEquals(board, null);
     }
 }

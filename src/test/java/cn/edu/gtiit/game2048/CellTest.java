@@ -145,4 +145,27 @@ class CellTest {
         assertThrows(IllegalArgumentException.class, () -> cell2.mergeWith(new Cell(1073741824)));
     }
 
+    @Test 
+    @DisplayName("different cells have different hash codes")
+    void differentCellDifferentHashCode() {
+        Cell cell = new Cell(4);
+        Cell cell2 = new Cell(8);
+        assertNotEquals(cell.hashCode(), cell2.hashCode());
+    }
+
+    @Test 
+    @DisplayName("different cells are not equal.")
+    void differentCellAreNotEqual() {
+        Cell cell = new Cell(4);
+        Cell cell2 = new Cell(8);
+        assertFalse(cell.equals(cell2));
+    }
+
+    @Test 
+    @DisplayName("cell is different to null.")
+    void cellIsDifferentToNull() {
+        Cell cell = new Cell(4);
+        assertFalse(cell.equals(null));
+    }
+
 }
