@@ -197,6 +197,18 @@ class BoardTest {
     }
 
     @Test
+    @DisplayName("isFull returns true when the board does not contain empty cells")
+    void isFullReturnsFalseWhenBoardDoesNotHaveEmptyCells() {
+        Board board = Board.of(new int[][]{
+                {2, 2, 2, 2},
+                {2, 2, 2, 2},
+                {2, 2, 2, 2},
+                {2, 2, 2, 2},
+        });
+        assertTrue(board.isFull());
+    }
+
+    @Test
     @DisplayName("getMaxValue returns the largest tile value on the board")
     void getMaxValueReturnsLargestTileValue() {
         Board board = Board.of(new int[][]{
@@ -218,6 +230,26 @@ class BoardTest {
                 {0, 0, 0, 0},
         });
         assertFalse(board.isWinningBoard());
+    }
+
+    @Test
+    @DisplayName("isWinningBoard returns true when there is one tile greater or equal to winning value")
+    void isWinningBoardReturnsTrueWhenGreater() {
+        Board board = Board.of(new int[][]{
+                {2048, 0, 0, 0},
+                {0, 0, 0, 0},
+                {0, 0, 0, 0},
+                {0, 0, 0, 0},
+        });
+        assertTrue(board.isWinningBoard());
+
+        board = Board.of(new int[][]{
+                {4096, 0, 0, 0},
+                {0, 0, 0, 0},
+                {0, 0, 0, 0},
+                {0, 0, 0, 0},
+        });
+        assertTrue(board.isWinningBoard());
     }
 
     @Test
@@ -350,6 +382,62 @@ class BoardTest {
         });
 
         assertThrows(NullPointerException.class, () -> board.move(null));
+    }
+
+    @Test
+    @DisplayName("cannot move up")
+    void cannotMoveUp() {
+        Board board = Board.of(new int[][]{
+                {2, 2, 0, 0},
+                {0, 0, 0, 0},
+                {0, 0, 0, 0},
+                {0, 0, 0, 0},
+        });
+
+        boolean changed = board.move(Direction.UP);
+        assertFalse(changed);
+    }
+
+    @Test
+    @DisplayName("cannot move left")
+    void cannotMoveLeft() {
+        Board board = Board.of(new int[][]{
+                {2, 0, 0, 0},
+                {2, 0, 0, 0},
+                {0, 0, 0, 0},
+                {0, 0, 0, 0},
+        });
+
+        boolean changed = board.move(Direction.LEFT);
+        assertFalse(changed);
+    }
+
+    @Test
+    @DisplayName("cannot move down")
+    void cannotMoveDown() {
+        Board board = Board.of(new int[][]{
+                {0, 0, 0, 0},
+                {0, 0, 0, 0},
+                {0, 0, 0, 0},
+                {2, 2, 0, 0},
+        });
+
+        boolean changed = board.move(Direction.DOWN);
+        assertFalse(changed);
+    }
+
+    @Test
+    @DisplayName("cannot move right")
+    void cannotMoveRight() {
+        Board board = Board.of(new int[][]{
+                {0, 0, 0, 0},
+                {0, 0, 0, 0},
+                {0, 0, 0, 2},
+                {0, 0, 0, 2},
+        });
+
+        boolean changed = board.move(Direction.RIGHT);
+        assertFalse(changed);
     }
 
     @Test
