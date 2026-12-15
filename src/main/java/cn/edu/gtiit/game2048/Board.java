@@ -260,7 +260,7 @@ public final class Board {
         Set<Position> s = new HashSet<>();
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
-                if (grid[i][j] == Cell.EMPTY) {
+                if (grid[i][j].equals(Cell.EMPTY)) {
                     s.add(new Position(i, j));
                 }
             }
@@ -276,7 +276,7 @@ public final class Board {
     public boolean hasEmptyCells() {
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
-                if (grid[i][j] == Cell.EMPTY) {
+                if (grid[i][j].equals(Cell.EMPTY)) {
                     return true;
                 }
             }
