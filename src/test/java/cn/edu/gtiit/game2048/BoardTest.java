@@ -687,4 +687,16 @@ class BoardTest {
                 {0, 0, 0, 0},
         }));
     }
+
+    @Test
+    @DisplayName("add boards that cannot move")
+    void boardCannotMove() {
+        Board board2 = Board.of(new int[][]{
+                {2, 16, 8, 16},
+                {4, 8, 16, 32},
+                {8, 16, 32, 64},
+                {16, 32, 64, 128},
+        });
+        assertFalse(board2.moveDown());
+    }
 }
