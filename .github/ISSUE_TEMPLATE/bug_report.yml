@@ -18,3 +18,30 @@ body:
         3.
     validations:
       required: true
+
+
+  - type: textarea
+    id: failedtest
+    attributes:
+      label: Failed test
+      description: Provide a failed test for the code.
+      render: java
+    validations:
+      required: true
+
+  - type: textarea
+    id: originalcode
+    attributes:
+      label: Original code
+      description: Give where the code has failed.
+      render: java
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reasons
+      description: Why it has failed.
+    validations:
+      required: true
