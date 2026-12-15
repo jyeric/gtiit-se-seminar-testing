@@ -36,8 +36,15 @@ public final class Cell {
         if (value < 0) {
             throw new IllegalArgumentException("Cell value cannot be negative: " + value);
         }
-        if (value > 0 && value % 2 != 0) {
-            throw new IllegalArgumentException("Cell value must be a power of two >= 2: " + value);
+        if (value == 1) {
+            throw new IllegalArgumentException("Value cannot be 1.");
+        }
+        int newvalue = value;
+        while (newvalue >= 2) { // exit when newvalue is 1 or throw. 0 will not enter.
+            if (newvalue % 2 == 1) {
+                throw new IllegalArgumentException("Cell value must be a power of two >= 2: " + value);
+            }
+            newvalue /= 2;
         }
         this.value = value;
     }
