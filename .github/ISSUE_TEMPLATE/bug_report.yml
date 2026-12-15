@@ -1,0 +1,20 @@
+name: Bug Report
+description: Report bugs or abnormal behaviour in the program
+title: "[Bug]: "
+labels: ["bug"]
+assignees:
+  - jyeric # 可选：自动指派处理人
+
+body:
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduce
+      description: How to produce the bug
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
