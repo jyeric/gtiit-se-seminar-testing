@@ -699,4 +699,17 @@ class BoardTest {
         });
         assertFalse(board2.moveDown());
     }
+
+    @Test
+    @DisplayName("move up with a blank")
+    void boardUpWithBlank() {
+        Board board2 = Board.of(new int[][]{
+                {2, 0, 0, 0},
+                {2, 0, 0, 0},
+                {4, 0, 0, 0},
+                {0, 0, 0, 0},
+        });
+        assertTrue(board2.moveUp());
+        assertEquals(board2.getCell(0, 0).getValue(), 4);
+    }
 }

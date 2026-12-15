@@ -495,22 +495,31 @@ public final class Board {
         Board previous = new Board(this);
         for (int col = 0; col < size; col++) {
             // Collect the column, from top to bottom, skipping empty cells
-            List<Cell> tiles = new ArrayList<>();
+            List<Cell> line = new ArrayList<>();
             for (int row = 0; row < size; row++) {
                 if (!grid[row][col].isEmpty()) {
-                    tiles.add(grid[row][col]);
+                    line.add(grid[row][col]);
                 }
             }
-            // Merge each tile into the previous one when possible, starting at the top edge
+            // Remove the empty cells
+            List<Cell> tiles = new ArrayList<>();
+            for (Cell cell : line) {
+                if (!cell.isEmpty()) {
+                    tiles.add(cell);
+                }
+            }
+            // Merge equal neighbours, starting at the bottom edge
             List<Cell> merged = new ArrayList<>();
-            for (Cell tile : tiles) {
-                int last = merged.size() - 1;
-                if (last >= 0 && merged.get(last).canMergeWith(tile)) {
-                    Cell mergedCell = merged.get(last).mergeWith(tile);
-                    merged.set(last, mergedCell);
+            int i = 0;
+            while (i < tiles.size()) {
+                if (i + 1 < tiles.size() && tiles.get(i).canMergeWith(tiles.get(i + 1))) {
+                    Cell mergedCell = tiles.get(i).mergeWith(tiles.get(i + 1));
+                    merged.add(mergedCell);
                     score += mergedCell.getValue();
+                    i += 2;
                 } else {
-                    merged.add(tile);
+                    merged.add(tiles.get(i));
+                    i++;
                 }
             }
             // Fill up with empty cells
